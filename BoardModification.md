@@ -4,7 +4,7 @@ This page describes board modifications that you can try if you're not afraid of
 
 We've tied the ADC SELECT line to the clock line as suggested by the AD9201 datasheet.  That way, both channels are sampled on the rising clock edge, and the data for the first channel appears about 20ns later.  Then data for the second channel appears about 20ns after the falling clock edge.
 
-If you only care about one channel at a time, or perhaps the 20ns latency after each clock edge is giving you trouble (a full cycle at 20MHz is only 50ns!), a simple board modification will let you control the select line yourself.
+If you only care about one channel at a time, or perhaps the 20ns latency after each clock edge is giving you trouble (a half cycle at 20MHz is only 25ns!), a simple board modification will let you control the select line yourself.
 
 ![Channel Readout Modification Diagram](channel_readout_modification.png?raw=true "Modifying the board for channel readout control")
 
