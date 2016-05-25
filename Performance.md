@@ -14,7 +14,7 @@ According to the datasheet, the MAX4734 analog switch takes up to 25ns to switch
 
 Additionally, the MAX4734 has around 200pF of internal capacitance, and the input RC filter has 100pF.  So you'll need time for the input signal to overcome any stored charge, and this will depend on the source impedance driving the input.  If you're doing round-robin sampling, a useful trick is to attach a scope to the channel 0 and/or 1 SMA connectors, which will let you see the same thing the ADC input sees.  Pull one input to ground and another to 1-2VDC, and you can watch the switching and recovery time.
 
-To accommodate both of these latencies, it's probably best to switch analog inputs as soon as possible (but at least 4ns) after the rising clock edge when the ADC samples its two channels.  See the "round_robin" example for how we can use PRU0 to generate a GPIO clock and switch inputs between cycles.
+To accommodate both of these latencies, it's probably best to switch analog inputs as soon as possible (but at least 4ns) after the rising clock edge when the ADC samples its two channels.  See the "round_robin" example code for how we can use PRU0 to generate a GPIO clock and switch inputs between cycles.
 
 ##Clocking into the PRU: data valid latency, PRU cycle time and memory access
 
