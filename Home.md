@@ -19,8 +19,8 @@ The BeagleBone's programmable real-time units (PRUs) make it possible to capture
 
 * 5MSPS * 2 channels with the sample code in this repo
 * 2MSPS * 4 channels with the examples/round-robin sample code
-* 10MSPS * 2 channels using PRUDAQ support in the [BeagleLogic](https://github.com/abhishek-kakkar/BeagleLogic) driver with an external clock or the onboard 10MHz clock
-* Full-rate 20MSPS * 2 channels using the BeagleLogic clock generator
+* 10MSPS * 2 channels with the onboard 10MHz clock and the PRUDAQ support in [BeagleLogic](https://github.com/abhishek-kakkar/BeagleLogic)
+* 19.9MSPS * 2 channels using PRUDAQ support in the [BeagleLogic](https://github.com/abhishek-kakkar/BeagleLogic) driver with an external clock
 
 Note that while we can get 400 megabits per second *into* memory, we don't know any way to store data that quickly on a BeagleBone, whether to onboard flash, an external drive, or by shipping it over a network.  Our high score is currently 112Mbps to a USB flash drive.  See the [Performance](Performance) page for details.
 
