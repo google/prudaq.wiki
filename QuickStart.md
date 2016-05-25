@@ -24,7 +24,7 @@ The right 4 pins connect to vref.  vref really is just a reference; drawing any 
 
 ## Attach PRUDAQ to your BeagleBone Black or BeagleBone Green
 
-Stack the PRUDAQ cape on top of the BeagleBone.  It can be tricky to get all 96 header pins on the cape lined up straight, so be patient.  Try to get the pins started all the way around, then work your way around the board a few times pushing the pins in a few millimeters at a time.
+With the BeagleBone powered down, stack the PRUDAQ cape on top of the BeagleBone.  It can be tricky to get all 96 header pins on the cape lined up straight, so be patient.  Try to get the pins started all the way around, then work your way around the board a few times pushing the pins in a few millimeters at a time.
 
 Take care that you don't push the cape in too far.  On our BeagleBone Black, for instance, there's a capacitor near the large USB jack that hits the bottom of the cape as the cape bottoms out, and you don't want the pins on the bottom of the RAW1 SMA jack to short to the USB jack's metal shell.
 
