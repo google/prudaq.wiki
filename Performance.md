@@ -40,7 +40,7 @@ The BeagleBone host CPU is a 1GHz ARMv7 with two levels of cache between it and 
 
 There are two ways to safely fetch the samples from RAM.  The slower way which we'll call ```dma_alloc_coherent``` limits the host CPU to about 30MB/s of throughput, and this is what's supported by the prussdrv library that ships standard on BeagleBone.  Our sample code uses that, and consequently is limited to 5MHz sample rates when reading both channels, and 10MHz when reading only one.
 
-The faster way is used by [BeagleLogic](https://github.com/abhishek-kakkar/BeagleLogic/wiki)'s excellent custom kernel driver, which also conveniently provides a /dev/beaglelogic block device you can read from.  That code supports over 100MB/s, and can also help you reach the full 20MHz rate supported by the ADC as described above.
+The faster way is used by [BeagleLogic](https://github.com/abhishek-kakkar/BeagleLogic/wiki)'s excellent custom kernel driver, which also conveniently provides a /dev/beaglelogic block device you can read from.  That code supports over 100MB/s, and can also help you get close to the full 20MHz rate supported by the ADC as described above.
 
 So while our sample code is supported out of the box and simple to study, BeagleLogic's PRUDAQ support is what you probably want to use.
 
