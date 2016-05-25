@@ -1,28 +1,28 @@
 # PRUDAQ
 *This is not an official Google product.*
 
-\[Already got a PRUDAQ board?  Head over to the [QuickStart](QuickStart.md)\]
+\[Already got a PRUDAQ board?  Head over to the [QuickStart](QuickStart)\]
 
 PRUDAQ is a fast, [Free](http://www.gnu.org/philosophy/free-sw.html), low-cost ADC board for BeagleBone Black and BeagleBone Green.  You can build the board yourself using the Eagle files in the repo, or buy one pre-built from [GroupGets](https://groupgets.com/).  Features:
 
 * Dual-channel simultaneously-sampled 10-bit ADC
 * Up to 20MSPS per channel (40MSPS total) (but see below)
 * 0-2V input voltage range (DC coupled)
-* 4:1 analog switches in front of each channel provide a total of 8 single-ended analog inputs.  (See [here](BoardModification.md) for differential input)
+* 4:1 analog switches in front of each channel provide a total of 8 single-ended analog inputs.  (See [here](BoardModification) for differential input)
 * SMA jacks for direct access to the 2 ADC channels
 * Flexible clock options:
  * External input via SMA jack
  * Internal onboard 10MHz oscillator
  * Programmable clock from BeagleBone GPIO pins
 
-The BeagleBone's programmable real-time units (PRUs) make it possible to capture the 400Mbit/s sample stream into the BeagleBone's 512MB of main memory.  See the [Performance](Performance.md) page for details.  Summary:
+The BeagleBone's programmable real-time units (PRUs) make it possible to capture the 400Mbit/s sample stream into the BeagleBone's 512MB of main memory.  See the [Performance](Performance) page for details.  Summary:
 
 * 5MSPS * 2 channels with the sample code in this repo
 * 2MSPS * 4 channels with the examples/round-robin sample code
 * 10MSPS * 2 channels using PRUDAQ support in the [BeagleLogic](https://github.com/abhishek-kakkar/BeagleLogic) driver with an external clock or the onboard 10MHz clock
 * Full-rate 20MSPS * 2 channels using the BeagleLogic clock generator
 
-Note that while we can get 400 megabits per second *into* memory, we don't know any way to store data that quickly on a BeagleBone, whether to onboard flash, an external drive, or by shipping it over a network.  Our high score is currently 112Mbps to a USB flash drive.  See the [Performance](Performance.md) page for details.
+Note that while we can get 400 megabits per second *into* memory, we don't know any way to store data that quickly on a BeagleBone, whether to onboard flash, an external drive, or by shipping it over a network.  Our high score is currently 112Mbps to a USB flash drive.  See the [Performance](Performance) page for details.
 
 ## Working with PRUDAQ
 
@@ -52,14 +52,14 @@ But all of that notwithstanding, we think PRUDAQ is pretty neat:
 
 ## Learning more
 
-Once you have a PRUDAQ board, the [QuickStart](QuickStart.md) will have you reading samples in minutes.
+Once you have a PRUDAQ board, the [QuickStart](QuickStart) will have you reading samples in minutes.
 
-The [Circuit Description](CircuitDescription.md) explains all the jumpers and describes how the board works overall.
+The [Circuit Description](CircuitDescription) explains all the jumpers and describes how the board works overall.
 
-The [Input/Output](InputOutput.md) doc explains how the BeagleBone's GPIO pins and realtime units provide clock, input selection, and data transfer into main memory.
+The [Input/Output](InputOutput) doc explains how the BeagleBone's GPIO pins and realtime units provide clock, input selection, and data transfer into main memory.
 
-The [Performance](Performance.md) doc talks about timing considerations between the clock, input select lines, and data lines.  It also talks about the bottlenecks we encounter getting the data into the main CPU and into storage or out over a network.
+The [Performance](Performance) doc talks about timing considerations between the clock, input select lines, and data lines.  It also talks about the bottlenecks we encounter getting the data into the main CPU and into storage or out over a network.
 
-The [Board Modification](BoardModification.md) doc describes how you can modify the board to get features like differential input.
+The [Board Modification](BoardModification) doc describes how you can modify the board to get features like differential input.
 
 Email list: [prudaq-users](https://groups.google.com/d/forum/prudaq-users).  We're excited to hear your ideas for how to use PRUDAQ, examples of where it worked for you, and feedback on how to improve it.
