@@ -52,10 +52,34 @@ Once you've verified that you can SSH into your beaglebone, it's time to decide 
 
 ## Option 1: Use the BeagleLogic system image
 
-Follow the instructions for copying the [BeagleLogic System Image](https://github.com/abhishek-kakkar/BeagleLogic/wiki/BeagleLogic-%22no-setup-required%22-setup:-Introducing-System-Image!) to a microSD card.  Boot your BeagleBone from the card.  You'll know it worked if you can ```ls /opt/BeagleLogic```.
+Due to the clear separation of data capture and data transfer in BeagleLogic, only the PRU1 firmware (that is responsible for data capture) needs to be modified in order to use the infrastructure that BeagleLogic provides for data capture (see: [custom firmware for BeagleLogic](https://github.com/abhishek-kakkar/BeagleLogic/wiki/Firmware-Extensions:-Custom-firmware-for-BeagleLogic))
 
-XXX TODO: Work out docs with Kumar from this point
+Follow the instructions for copying the [BeagleLogic System Image](https://github.com/abhishek-kakkar/BeagleLogic/wiki/BeagleLogic-%22no-setup-required%22-setup:-Introducing-System-Image!) to a microSD card.  Boot your BeagleBone from the card.
 
+Next, we will replace the default BeagleLogic PRU1 "capture" firmware with a modified version that responds to external clock and has been customized to the PRUDAQ Board. Before we do that, backup the original "logic analyzer" PRU1 firmware by doing the following (as root). [Note that you only need to do this the first time. For subsequent switching between PRUDAQ firmware you might not want to do this at all]:
+```
+cd /lib/firmware
+mv beaglelogic-pru1 beaglelogic-pru1.orig
+```
+Next, to locally build and install the modified PRUDAQ firmware do:
+```
+cd /opt/BeagleLogic/beaglelogic-firmware/custom/prudaq
+make
+cd bin
+sudo cp prudaq-ch01 /lib/firmware/beaglelogic-pru1
+```
+There are three binaries of the PRUDAQ firmware built - (i) prudaq-ch0 (only captures channel 0 into /dev/beaglelogic), (ii) prudaq-ch1 (only captures channel 1) and (iii) prudaq-ch01 (channel 0 and 1 are captured interleaved into /dev/beaglelogic). To get the one you want, simply replace prudaq-ch01 with the firmware name you want to load into the PRU.
+
+After the firmware has been replaced, reboot and then you can read out analog data from /dev/beaglelogic in 16-bit Little-Endian format. Depending upon the firmware chosen, every two bytes read out from /dev/beaglelogic will either be only from Channel 0, Channel 1 or alternate between Channel 0 and Channel 1.
+
+You might want to switch BeagleLogic from "one-shot" mode (that stops capturing after the sample buffer is filled up exactly once) to "continuous" mode that keeps on reading data into the buffers continuously as long as `/dev/beaglelogic` is open by doing as root:
+```
+echo 1 > /sys/devices/virtual/misc/beaglelogic/triggerflags
+```
+
+To go back to using BeagleLogic as a logic analyzer, copy beaglelogic-pru1.orig to beaglelogic-pru1 (inside of /lib/firmware) and reboot. You can keep replacing firmwares to switch between various PRUDAQ modes and logic analyzer mode as needed.
+
+Abhishek will integrate PRUDAQ support into a future BeagleLogic system image release.
 
 ### 2 - Option 2: Try our sample code
 
