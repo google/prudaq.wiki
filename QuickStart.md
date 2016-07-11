@@ -61,10 +61,10 @@ Next, we will replace the default BeagleLogic PRU1 "capture" firmware with a mod
 cd /lib/firmware
 mv beaglelogic-pru1 beaglelogic-pru1.orig
 ```
-Next, to locally build and install the modified PRUDAQ firmware do:
+Next, to locally build and install the modified PRUDAQ firmware do (not as root):
 ```
 cd /opt/BeagleLogic/beaglelogic-firmware/custom/prudaq
-make
+sudo -E make
 sudo cp prudaq-ch01 /lib/firmware/beaglelogic-pru1
 ```
 There are three binaries of the PRUDAQ firmware built - (i) prudaq-ch0 (only captures channel 0 into /dev/beaglelogic), (ii) prudaq-ch1 (only captures channel 1) and (iii) prudaq-ch01 (channel 0 and 1 are captured interleaved into /dev/beaglelogic). To get the one you want, simply replace prudaq-ch01 with the firmware name you want to load into the PRU.
