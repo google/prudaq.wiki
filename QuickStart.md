@@ -48,7 +48,13 @@ debian@beaglebone:~$
 
 On older BeagleBone Black distros, you may instead have to login as root with a blank password.
 
+## Decide which codebase to use
+
 Once you've verified that you can SSH into your beaglebone, it's time to decide between using BeagleLogic's PRUDAQ driver, or our sample code.  We recommend that you start with BeagleLogic, and only worry about our sample code if you want to write your own firmware and don't need sampling rates more than about 10MSPS.
+
+Option 1: Much better throughput (5-10x), necessary for sample rates >6MSPS. Easy to read data from /dev/beaglelogic
+
+Option 2: Uses PRU0 to control GPIO clock and input selection, necessary for low latency reads and round-robin sampling (see src/examples/round_robin).  Much worse throughput.  Simpler codebase for hacking on.
 
 ## Option 1: Use the BeagleLogic system image
 
@@ -102,7 +108,7 @@ If you attached a dummy input as instructed above, you should see values like th
 
 If the hexdump command hangs for a long time, double check that you have a clock jumper installed on J1.
 
-### 2 - Option 2: Try our sample code
+## Option 2: Try our sample code
 
 Most users should use BeagleLogic's PRUDAQ driver (option 1), but our sample code is esay to hack on and easy to build from a stock BeagleBone distro.
 
@@ -164,13 +170,16 @@ Actual GPIO clock speed is 2000.00Hz
 
 The numbers come from hexdump, while the other messages come from prudaq_capture (and technically were written to stderr instead of stdout).  The first column of numbers is the offset, followed by decimal readouts in 16-bit chunks, which happen to be exactly how far we pad out our 10-bit samples.  You can see that the first two values are 0 (due to the way the samples are read by the PRU, the first sample should be ignored).  Then we get alternating values of 1 and 513, which is just what we expected: channel 0 is connected to ground, while channel 1 is about midscale between 0 and 1023.
 
-
-## Troubleshooting 
-
-* If you only see the initialization output but no data after:
-
+Troubleshooting: If you only see the initialization output but no data after:
+```
       2097152B of shared DDR available.
        Physical (PRU-side) address:9f5c0000
       Virtual (linux-side) address: 0xb6da4000
-  
+```
 This is probably because the clock signal isn't being received, so no samples are being captured. Check to make sure a jumper is installed on J1 to select the GPIO clock or onboard clock.
+
+## Where to go next
+
+The [main documentation page](https://github.com/google/prudaq/wiki) has pointers to more in-depth docs.
+
+You can also join the [prudaq-users](https://groups.google.com/d/forum/prudaq-users) email list and tell us what you think.
