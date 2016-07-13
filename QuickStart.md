@@ -110,7 +110,7 @@ If the hexdump command hangs for a long time, double check that you have a clock
 
 ## Option 2: Try our sample code
 
-Most users should use BeagleLogic's PRUDAQ driver (option 1), but our sample code is esay to hack on and easy to build from a stock BeagleBone distro.
+Most users should use BeagleLogic's PRUDAQ driver (option 1), but our sample code is easy to hack on and easy to build from a stock BeagleBone distro.
 
 First we'll clone this repo onto your host PC, then copy it over to the home directory on the Beaglebone.  (You could also clone the repo directly from your BeagleBone if you've connected it to the internet via Ethernet or a USB wifi adapter).
 
