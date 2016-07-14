@@ -62,11 +62,11 @@ BeagleLogic uses a BeagleBone as a logic analyzer by sampling digital input pins
 
 Step 1: Download the latest [BeagleLogic system image](https://docs.google.com/uc?id=0B7U2bJEjkNeZQi1Eb0c3STE5d00&export=download) to your host PC.
 
-Step 2: On your host PC, unzip the 7zip archive: ```$ 7zr x bone-debian-8.4-lxqt-4gb-armhf-2016-04-10-4gb-prudaq.img.xz``` (You might need to ```$ sudo apt-get install p7zip``` if you don't have 7zip installed).
+Step 2: On your host PC, unzip the 7zip archive: ```$ 7zr x beaglelogic-prudaq-system.img.xz``` (You might need to ```$ sudo apt-get install p7zip``` if you don't have 7zip installed).
 
 Step 3: Plug a 4GB or bigger microSD card into your host PC and make sure you know its device name.  Let's assume it's ```/dev/sdm```.  Make sure it's not mounted (eg., ```sudo umount /dev/sdm1```).
 
-Step 4: Install the BeagleLogic image onto the microSD card.  (Again, make sure you have the right device name!)  ```sudo dd if=bone-debian-8.4-lxqt-4gb-armhf-2016-04-10-4gb-prudaq.img of=/dev/sdm bs=1M```
+Step 4: Install the BeagleLogic image onto the microSD card. Again, make sure you have the right device name! This step will destroy any data on the device specified.  ```sudo dd if=beaglelogic-prudaq-system.img of=/dev/sdm bs=1M``` This step may take a long time (on the order of an hour).
 
 Step 5: When it's finished copying, install the microSD card in the BeagleBone and reboot.
 
@@ -85,12 +85,16 @@ $ # Install in /lib/firmware and reboot
 $ sudo cp prudaq-ch01 /lib/firmware/beaglelogic-pru1
 $ sudo reboot
 ```
-Step 7: Copy the [Setup script](https://github.com/google/prudaq/blob/master/src/BeagleLogic/beaglelogic-prudaq-setup.sh) to your beaglebone and run it as root: ```$ sudo ./beaglelogic-prudaq-setup.sh```  The green "enabled" LED will light up on the PRUDAQ.
+Step 7: Copy the [Setup script](https://github.com/google/prudaq/blob/master/src/BeagleLogic/beaglelogic-prudaq-setup.sh) to your beaglebone and run it as root.
+```
+$ chmod 744 beaglelogic-prudaq-setup.sh
+$ sudo ./beaglelogic-prudaq-setup.sh
+```
+
+The green "enabled" LED will light up on the PRUDAQ.
 
 Step 8: Start sampling!
 ```
-For example: $ hexdump /dev/beaglelogic
-
 debian@beaglebone:~$ hexdump -d /dev/beaglelogic |head
 0000000   00003   00513   00003   00512   00003   00513   00003   00512
 0000010   00003   00512   00003   00512   00003   00512   00003   00512
