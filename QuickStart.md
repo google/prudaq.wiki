@@ -68,7 +68,7 @@ Step 3: Plug a 4GB or bigger microSD card into your host PC and make sure you kn
 
 Step 4: Install the BeagleLogic image onto the microSD card. Again, make sure you have the right device name! This step will destroy any data on the device specified.  ```sudo dd if=beaglelogic-prudaq-system.img of=/dev/sdm bs=1M``` This step may take a long time (on the order of an hour).
 
-Step 5: When it's finished copying, install the microSD card in the BeagleBone and reboot.
+Step 5: When it's finished copying, install the microSD card in the BeagleBone and reboot. Keep in mind you will need to keep the microSD card on the BeagleBone for as long as you use the BeagleLogic image. 
 
 Step 6: Replace the stock BeagleLogic PRU1 firmware with the PRUDAQ firmware.
 ```
