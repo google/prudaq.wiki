@@ -87,7 +87,7 @@ $ sudo reboot
 ```
 Step 7: Copy the [Setup script](https://github.com/google/prudaq/blob/master/src/BeagleLogic/beaglelogic-prudaq-setup.sh) to your beaglebone and run it as root.
 ```
-$ chmod 744 beaglelogic-prudaq-setup.sh
+$ chmod 755 beaglelogic-prudaq-setup.sh
 $ sudo ./beaglelogic-prudaq-setup.sh
 ```
 
