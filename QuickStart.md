@@ -48,6 +48,12 @@ debian@beaglebone:~$
 
 On older BeagleBone Black distros, you may instead have to login as root with a blank password.
 
+## Disable HDMI for BeagleBone Black
+
+The BeagleBone Green doesn't come with HDMI.  But if you have BeagleBone Black, you'll have to disable HDMI to free up some pins needed by PRUDAQ.  SSH in and carefully edit /boot/uEnv.txt as root to uncomment this line, then reboot:
+
+``` cape_disable=capemgr.disable_partno=BB-BONELT-HDMI,BB-BONELT-HDMI ```
+
 ## Decide which codebase to use
 
 Once you've verified that you can SSH into your beaglebone, it's time to decide between using BeagleLogic's PRUDAQ driver, or our sample code.  We recommend that you start with BeagleLogic, and only worry about our sample code if you want to write your own firmware and don't need sampling rates more than about 10MSPS.
@@ -135,6 +141,9 @@ Then ssh into the Beaglebone to build and install the code:
     debian@beaglebone$ cd ~/prudaq/src
     debian@beaglebone$ make
     debian@beaglebone$ sudo make install  # This just copies the .dtbo file to /lib/firmware
+    debian@beaglebone$ sudo reboot        # Reboot just to be safe, so it notices the .dtbo
+    [ Wait for reboot then ssh in again ]
+    debian@beaglebone$ cd ~/prudaq/src
     debian@beaglebone$ sudo ./setup.sh    # Init script that needs to be run once every time beaglebone is rebooted
 
 Running ```make``` builds the ```prudaq_capture``` example program and assembles the firmware for the two realtime units.  ```prudaq_capture``` enables the ADC, loads the firmware into the PRUs, then reads binary sample data from the shared buffer and writes it to stdout.
