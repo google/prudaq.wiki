@@ -48,12 +48,6 @@ debian@beaglebone:~$
 
 On older BeagleBone Black distros, you may instead have to login as root with a blank password.
 
-## Disable HDMI for BeagleBone Black
-
-The BeagleBone Green doesn't come with HDMI.  But if you have BeagleBone Black, you'll have to disable HDMI to free up some pins needed by PRUDAQ.  SSH in and carefully edit /boot/uEnv.txt as root to uncomment this line, then reboot:
-
-``` cape_disable=capemgr.disable_partno=BB-BONELT-HDMI,BB-BONELT-HDMI ```
-
 ## Decide which codebase to use
 
 Once you've verified that you can SSH into your beaglebone, it's time to decide between using BeagleLogic's PRUDAQ driver, or our sample code.  We recommend that you start with BeagleLogic, and only worry about our sample code if you want to write your own firmware and don't need sampling rates more than about 10MSPS.
@@ -121,6 +115,29 @@ If the hexdump command hangs for a long time, double check that you have a clock
 ## Option 2: Try our sample code
 
 Most users should use BeagleLogic's PRUDAQ driver (option 1), but our sample code is easy to hack on and easy to build from a stock BeagleBone distro.
+
+The BeagleBone Green doesn't come with HDMI.  If you have BeagleBone Black and you want to use our sample code, you'll have to disable HDMI to free up some pins needed by PRUDAQ.  (If you use Option 1 above, the BeagleLogic image already has HDMI disabled).  SSH in and carefully edit /boot/uboot/uEnv.txt as root to uncomment this line, then reboot:
+
+``` cape_disable=capemgr.disable_partno=BB-BONELT-HDMI,BB-BONELT-HDMI ```
+
+If you don't see /boot/uboot/uEnv.txt, you may have to mount /dev/mmcblk0p1 somewhere first.  (There are lots of guides online talking about disabling BeagleBone HDMI).
+
+Caution: there may be another cape_disable line that disables HDMI *and* eMMC.  So make sure you're uncommenting the right line.  
+
+Caution: you may be tempted to edit uEnv.txt on your host PC, since it's one of the files that pops up in the USB storage that appears when you boot the BeagleBone.  But if you use the wrong editor, it may not use the right line endings, and this could make your BeagleBone unable to boot.
+
+When you've successfully disabled HDMI, you won't see an "L" in the last status column in the slots file for the lines mentioning HDMI:
+```
+# cat /sys/devices/bone_capemgr.*/slots
+ 0: 54:PF--- 
+ 1: 55:PF--- 
+ 2: 56:PF--- 
+ 3: 57:PF--- 
+ 4: ff:P-O-L Bone-LT-eMMC-2G,00A0,Texas Instrument,BB-BONE-EMMC-2G
+ 5: ff:P-O-- Bone-Black-HDMI,00A0,Texas Instrument,BB-BONELT-HDMI
+ 6: ff:P-O-- Bone-Black-HDMIN,00A0,Texas Instrument,BB-BONELT-HDMIN
+# ######## ^ dash here instead of L in the two lines above means HDMI is disabled.
+```
 
 First we'll clone this repo onto your host PC, then copy it over to the home directory on the Beaglebone.  (You could also clone the repo directly from your BeagleBone if you've connected it to the internet via Ethernet or a USB wifi adapter).
 
