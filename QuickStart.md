@@ -60,7 +60,7 @@ Option 2: Uses PRU0 to control GPIO clock and input selection, necessary for low
 
 BeagleLogic uses a BeagleBone as a logic analyzer by sampling digital input pins very quickly.  Its software needs are very similar to our own, so the maintainer worked with us to add PRUDAQ support to the BeagleLogic software.
 
-Step 1: Download the latest [BeagleLogic system image](https://docs.google.com/uc?id=0B7U2bJEjkNeZQi1Eb0c3STE5d00&export=download) to your host PC.
+Step 1: Download the latest [BeagleLogic system image](https://docs.google.com/a/google.com/uc?id=0B72G9e_R3TcnNGFZSEF4bDNYU00&export=download) to your host PC.
 
 Step 2: On your host PC, unzip the 7zip archive: ```$ 7zr x beaglelogic-prudaq-system.img.xz``` (You might need to ```$ sudo apt-get install p7zip``` if you don't have 7zip installed).
 
