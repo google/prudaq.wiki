@@ -3,7 +3,7 @@
 
 \[Already got a PRUDAQ board?  Head over to the [QuickStart](QuickStart)\]
 
-PRUDAQ is a fast, [Free](http://www.gnu.org/philosophy/free-sw.html), low-cost ADC board for BeagleBone Black and BeagleBone Green.  You can build the board yourself using the Eagle files in the repo, or buy one pre-built from [GroupGets](https://groupgets.com/).  
+PRUDAQ is a fast, [Free](http://www.gnu.org/philosophy/free-sw.html), low-cost ADC board for BeagleBone Black and BeagleBone Green.  You can build the board yourself using the Eagle files in the repo, or buy one pre-built from [GroupGets](https://groupgets.com/manufacturers/getlab/products/prudaq).  
 
 [[prudaq.jpg]]
 
