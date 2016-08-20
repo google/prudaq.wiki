@@ -118,7 +118,7 @@ Most users should use BeagleLogic's PRUDAQ driver (option 1), but our sample cod
 
 The BeagleBone Green doesn't come with HDMI.  If you have BeagleBone Black and you want to use our sample code, you'll have to disable HDMI to free up some pins needed by PRUDAQ.  (If you use Option 1 above, the BeagleLogic image already has HDMI disabled).  SSH in and carefully edit /boot/uboot/uEnv.txt as root to uncomment this line, then reboot:
 
-``` cape_disable=capemgr.disable_partno=BB-BONELT-HDMI,BB-BONELT-HDMI ```
+``` cape_disable=capemgr.disable_partno=BB-BONELT-HDMI,BB-BONELT-HDMIN ```
 
 If you don't see /boot/uboot/uEnv.txt, you may have to mount /dev/mmcblk0p1 somewhere first.  (There are lots of guides online talking about disabling BeagleBone HDMI).
 
