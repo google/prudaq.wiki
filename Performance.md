@@ -59,3 +59,5 @@ Here are some empirical results on how fast we can get data off of a BeagleBone 
 * Ethernet.  As befits its sterling reputation, the 100mbit Ethernet jack delivers its full rated bandwidth.  Using netcat we got 11.2MB/s to another host on the local network.
 * microUSB.  This is the jack that you plug into your PC.  Using its network interface with netcat, we get 7.1MB/s to the host PC.
 * Onboard flash.  Disappointingly, the hard-wired flash on the BeagleBone Black and BeagleBone Green is one of the slowest interfaces.  We managed 4.3MB/s with BeagleBone Black, and 9.4MB/s with BeagleBone Green.
+
+I also ran a test where I simultaneously dumped data from BBB -> host via USB ethernet and wired ethernet.  I found that using the g_cdc linux kernel module instead of g_multi, so that BBB pretended to be a CDC ethernet device instead of the default RNDIS ethernet, device gave me a significant speedup, from about 8MB/s to 11MB/s.  With both USB ethernet and wired ethernet running simultaneously, I got 8.0MB/s USB and 10.8MB/s via wired ethernet.
